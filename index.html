@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Welton Gonçalo | Portfólio</title>
+    <meta name="description" content="Portfólio de Welton Gonçalo: Engenharia Ambiental, Python e Geoprocessamento.">
+    
+    <link rel="stylesheet" href="assets/css/style.css">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <header class="navbar">
+        <div class="container nav-flex">
+            <a href="#" class="logo">WG<span>.</span></a>
+            <nav>
+                <ul class="menu">
+                    <li><a href="#sobre">Sobre</a></li>
+                    <li><a href="#projetos">Projetos</a></li>
+                    <li><a href="#contato" class="btn-outline">Contato</a></li>
+                    <li>
+                        <button id="theme-toggle" class="theme-btn" aria-label="Alternar Tema">
+                            <i class="fas fa-moon"></i>
+                        </button>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container">
+            <span class="tag">Engenheiria Ambiental | Análise de dados | Geoprocessamento | Desenvolvimento Web</span>
+            <h1>Unindo Engenharia e Código<br>para soluções estratégicas.</h1>
+            <p>Análise de Dados Geoespaciais, Automação de Processos Ambientais e Desenvolvimento Web.</p>
+            <div class="actions">
+                <a href="#projetos" class="btn-primary">Ver Projetos</a>
+                <a href="https://github.com/weltongoncalo" target="_blank" class="btn-text"><i class="fab fa-github"></i> GitHub</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="sobre" class="section bg-light">
+        <div class="container">
+            <div class="section-header">
+                <h2>Sobre Mim</h2>
+            </div>
+            <div class="about-grid">
+                <div class="about-text">
+                    <p>Sou um Engenheiro Ambiental <strong>apaixonado</strong> por tecnologia. 
+                        Minha jornada une o rigor científico da engenharia com a agilidade do desenvolvimento web e o poder da análise de dados. 
+                        Seja construindo uma <strong>interface web moderna</strong> ou processando <strong>grandes volumes de dados </strong>com Python, 
+                        meu foco é entregar <strong>soluções eficientes</strong> e baseadas em dados.</p>
+                    <div class="skills-list">
+                        <span>Python (Pandas/NumPy)</span>
+                        <span>QGIS & ArcGIS</span>
+                        <span>Estatística Aplicada</span>
+                        <span>HTML/CSS/JS</span>
+                        <span>SQL</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="projetos" class="section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Projetos em Destaque</h2>
+                <div class="filters">
+                    <button class="filter-btn active" data-cat="all">Todos</button>
+                    <button class="filter-btn" data-cat="dados">Análise de Dados & Python</button>
+                    <button class="filter-btn" data-cat="geo">Geoprocessamento</button>
+                    <button class="filter-btn" data-cat="web">Web Dev</button>
+                </div>
+            </div>
+
+            <div class="projects-grid">
+                
+                <article class="project-card" data-cat="dados">
+                    <div class="card-top">
+                        <i class="fas fa-chart-line icon-bg"></i>
+                        <span class="cat-tag">Python & Ciência de Dados</span>
+                    </div>
+                    <h3>Validação de Dados de Satélite (SBRH)</h3>
+                    <p>Pipeline ETL em Python para processar e validar dados de precipitação (CHIRPS, IMERG) comparados a estações do CEMADEN na Paraíba.</p>
+                    <div class="tech-stack">
+                        <span>Pandas</span><span>Matplotlib</span><span>Jupyter</span>
+                    </div>
+                    <div class="links">
+                        <a href="https://github.com/SEU_USUARIO/REPOSITORIO" target="_blank">Ver Código <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </article>
+
+                <article class="project-card" data-cat="web">
+                    <div class="card-top">
+                        <i class="fas fa-code icon-bg"></i>
+                        <span class="cat-tag">Aplicação WEB</span>
+                    </div>
+                    <h3>Otimização de processos internos da Divisão de CAR (SUDEMA)</h3>
+                    <p>Desenvolvimento de rotinas para gerenciamento de processo internos relacionados aos Cadastros Ambientais Rurais na Paraíba, resultando em 20% de redução no tempo de resposta da equipe do setor.</p>
+                    <div class="tech-stack">
+                        <span>HTML5</span><span>CSS3</span><span>JavaScript</span><span>Django</span>
+                    </div>
+                    <div class="links">
+                        <span class="confidential"><i class="fas fa-lock"></i> Case Interno</span>
+                    </div>
+                </article>
+
+                <article class="project-card" data-cat="web">
+                    <div class="card-top">
+                        <i class="fas fa-code icon-bg"></i>
+                        <span class="cat-tag">Front-end</span>
+                    </div>
+                    <h3>Portfólio & Interfaces</h3>
+                    <p>Desenvolvimento de aplicações web responsivas.</p>
+                    <div class="tech-stack">
+                        <span>HTML5</span><span>CSS3</span><span>JavaScript</span>
+                    </div>
+                    <div class="links">
+                        <a href="https://weltongoncalo.github.io/" target="_blank">Ver Demo <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </article>
+
+            </div>
+        </div>
+    </section>
+
+    <footer id="contato">
+        <div class="container footer-flex">
+            <div class="footer-info">
+                <h3>Welton Gonçalo</h3>
+                <p>Estou disponível para serviços e novas conexões.</p>
+                <p>Contate-me via e-mail e conecte-se comigo através das minhas redes sociais.</p>
+                <a href="mailto:goncalowelton@gmail.com" class="email-link">goncalowelton@gmail.com</a>
+            </div>
+            <div class="socials">
+                <a href="assets/docs/cv-jose-welton.pdf" target="_blank" title="Baixar Currículo"><i class="fas fa-file-pdf"></i></a>
+                <a href="https://www.linkedin.com/in/SEU-LINKEDIN" target="_blank"><i class="fab fa-linkedin"></i></a>
+                <a href="https://github.com/weltongoncalo" target="_blank"><i class="fab fa-github"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="assets/js/main.js"></script>
+</body>
+</html>

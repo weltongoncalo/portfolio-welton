@@ -1,0 +1,166 @@
+:root {
+    /* Cores: Tech + Natureza */
+    --bg-color: #FAFAFA;
+    --card-bg: #FFFFFF;
+    --text-main: #111827;
+    --text-sec: #4B5563;
+    --accent: #059669; /* Verde Profissional */
+    --border: #E5E7EB;
+    --light-gray: #F3F4F6;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-main);
+    line-height: 1.6;
+}
+
+/* Utilitários */
+.container { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
+a { text-decoration: none; transition: 0.2s; }
+ul { list-style: none; }
+.bg-light { background-color: var(--light-gray); }
+
+/* Header */
+.navbar {
+    background: rgba(255,255,255,0.95);
+    border-bottom: 1px solid var(--border);
+    position: fixed;
+    width: 100%;
+    top: 0;
+    z-index: 100;
+}
+.nav-flex { display: flex; justify-content: space-between; align-items: center; height: 70px; }
+.logo { font-weight: 700; font-size: 1.5rem; color: var(--text-main); }
+.logo span { color: var(--accent); }
+
+.menu { display: flex; gap: 30px; }
+.menu a { color: var(--text-sec); font-size: 0.95rem; font-weight: 500; }
+.menu a:hover { color: var(--accent); }
+
+.btn-outline { border: 1px solid var(--border); padding: 8px 16px; border-radius: 6px; }
+.btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+
+/* Hero */
+.hero { padding: 160px 0 100px; }
+.tag {
+    background: #ECFDF5; color: var(--accent);
+    padding: 6px 12px; border-radius: 20px;
+    font-size: 0.8rem; font-weight: 600; text-transform: uppercase;
+}
+.hero h1 { font-size: 3rem; margin: 25px 0; letter-spacing: -1px; line-height: 1.1; }
+.hero p { color: var(--text-sec); font-size: 1.2rem; max-width: 600px; margin-bottom: 40px; }
+
+.btn-primary {
+    background: var(--text-main); color: #fff;
+    padding: 12px 24px; border-radius: 6px; font-weight: 600;
+}
+.btn-primary:hover { background: #000; }
+.btn-text { margin-left: 20px; color: var(--text-main); font-weight: 600; }
+
+/* Sobre & Skills */
+.section { padding: 80px 0; }
+.section-header { margin-bottom: 40px; }
+.section-header h2 { font-size: 2rem; }
+
+.skills-list { margin-top: 20px; display: flex; gap: 10px; flex-wrap: wrap; }
+.skills-list span {
+    background: #fff; border: 1px solid var(--border);
+    padding: 6px 14px; border-radius: 20px;
+    font-size: 0.9rem; font-weight: 500; color: var(--text-sec);
+}
+
+/* Projetos */
+.filters { margin-top: 20px; display: flex; gap: 10px; flex-wrap: wrap; }
+.filter-btn {
+    border: none; background: transparent; color: var(--text-sec);
+    padding: 8px 0; margin-right: 15px; cursor: pointer;
+    font-family: inherit; font-weight: 600; font-size: 1rem;
+}
+.filter-btn.active { color: var(--accent); border-bottom: 2px solid var(--accent); }
+
+.projects-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; }
+
+.project-card {
+    background: var(--card-bg); border: 1px solid var(--border);
+    border-radius: 12px; padding: 30px;
+    display: flex; flex-direction: column;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+.project-card:hover { transform: translateY(-5px); box-shadow: 0 10px 30px rgba(0,0,0,0.05); border-color: var(--accent); }
+
+.card-top { display: flex; justify-content: space-between; margin-bottom: 20px; }
+.icon-bg { font-size: 1.5rem; color: var(--accent); }
+.cat-tag { font-size: 0.75rem; color: #9CA3AF; border: 1px solid var(--light-gray); padding: 4px 8px; border-radius: 4px; }
+
+.project-card h3 { font-size: 1.2rem; margin-bottom: 10px; }
+.project-card p { color: var(--text-sec); font-size: 0.95rem; margin-bottom: 20px; flex-grow: 1; }
+
+.tech-stack { display: flex; gap: 8px; margin-bottom: 25px; flex-wrap: wrap; }
+.tech-stack span { font-size: 0.75rem; background: var(--light-gray); padding: 4px 8px; border-radius: 4px; color: var(--text-sec); font-weight: 600; }
+
+.links a { color: var(--text-main); font-weight: 600; font-size: 0.9rem; }
+.links a:hover { color: var(--accent); }
+.confidential { color: #9CA3AF; font-size: 0.85rem; cursor: default; }
+
+/* Footer */
+footer { border-top: 1px solid var(--border); padding: 50px 0; margin-top: 50px; }
+.footer-flex { display: flex; justify-content: space-between; align-items: flex-end; }
+.email-link { color: var(--accent); font-weight: 600; }
+.socials a { font-size: 1.5rem; color: var(--text-sec); margin-left: 20px; transition: color 0.2s; }
+.socials a:hover { color: var(--accent); }
+
+/* Mobile */
+@media (max-width: 768px) {
+    .menu { display: none; }
+    .nav-flex { justify-content: center; }
+    .hero h1 { font-size: 2.2rem; }
+    .footer-flex { flex-direction: column; align-items: center; gap: 20px; }
+    .socials a { margin: 0 10px; }
+}
+
+/* --- DARK MODE --- */
+body.dark-mode {
+    /* Redefinindo as cores para o tema escuro */
+    --bg-color: #111827;       /* Fundo quase preto */
+    --card-bg: #1F2937;        /* Cinza escuro para cards */
+    --text-main: #939497;      /* Texto quase branco */
+    --text-sec: #939497;       /* Texto secundário cinza claro */
+    --border: #374151;         /* Bordas mais sutis */
+    --light-gray: #374151;     /* Fundo de tags */
+    --accent: #34D399;         /* Verde mais claro/neon para brilhar no escuro */
+}
+
+/* Transição suave ao trocar de tema */
+body {
+    transition: background-color 0.3s, color 0.3s;
+}
+
+.project-card, .navbar, .footer {
+    transition: background-color 0.3s, border-color 0.3s;
+}
+
+/* Estilo do Botão de Tema */
+.theme-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: var(--text-sec);
+    font-size: 1.2rem;
+    padding: 5px;
+    margin-left: 10px;
+    transition: transform 0.2s, color 0.2s;
+}
+
+.theme-btn:hover {
+    color: var(--accent);
+    transform: scale(1.1);
+}
+
+/* Ajuste específico para imagens/ícones no modo escuro se necessário */
+body.dark-mode .navbar {
+    background: rgba(17, 24, 39, 0.95); /* Ajusta a transparência do menu no escuro */
+}
