@@ -1,5 +1,5 @@
 :root {
-    /* Cores: Tech + Natureza */
+    /* --- PALETA DE CORES: Tech + Natureza --- */
     --bg-color: #FAFAFA;
     --card-bg: #FFFFFF;
     --text-main: #111827;
@@ -7,8 +7,12 @@
     --accent: #059669; /* Verde Profissional */
     --border: #E5E7EB;
     --light-gray: #F3F4F6;
+    
+    /* Transições Suaves */
+    --transition: background-color 0.3s, color 0.3s, border-color 0.3s, box-shadow 0.3s;
 }
 
+/* --- RESET BÁSICO --- */
 * { margin: 0; padding: 0; box-sizing: border-box; }
 
 body {
@@ -16,15 +20,16 @@ body {
     background-color: var(--bg-color);
     color: var(--text-main);
     line-height: 1.6;
+    transition: var(--transition);
 }
 
-/* Utilitários */
+/* --- UTILITÁRIOS --- */
 .container { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
 a { text-decoration: none; transition: 0.2s; }
 ul { list-style: none; }
 .bg-light { background-color: var(--light-gray); }
 
-/* Header */
+/* --- HEADER / NAVBAR --- */
 .navbar {
     background: rgba(255,255,255,0.95);
     border-bottom: 1px solid var(--border);
@@ -32,48 +37,103 @@ ul { list-style: none; }
     width: 100%;
     top: 0;
     z-index: 100;
+    transition: var(--transition);
+    backdrop-filter: blur(5px);
 }
+
 .nav-flex { display: flex; justify-content: space-between; align-items: center; height: 70px; }
 .logo { font-weight: 700; font-size: 1.5rem; color: var(--text-main); }
 .logo span { color: var(--accent); }
 
-.menu { display: flex; gap: 30px; }
+.menu { display: flex; gap: 30px; align-items: center; }
 .menu a { color: var(--text-sec); font-size: 0.95rem; font-weight: 500; }
 .menu a:hover { color: var(--accent); }
 
 .btn-outline { border: 1px solid var(--border); padding: 8px 16px; border-radius: 6px; }
 .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
 
-/* Hero */
-.hero { padding: 160px 0 100px; }
+/* Botão de Tema (Lua/Sol) */
+.theme-btn {
+    background: none; border: none; cursor: pointer;
+    color: var(--text-sec); font-size: 1.1rem; padding: 5px;
+    margin-left: 10px; transition: transform 0.2s;
+}
+.theme-btn:hover { color: var(--accent); transform: scale(1.1); }
+
+/* --- HERO SECTION (ATUALIZADO COM FOTO) --- */
+.hero {
+    padding: 140px 0 80px;
+    display: flex;
+    align-items: center;
+}
+
+.hero-layout {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+    width: 100%;
+}
+
+.hero-text {
+    flex: 1;
+    max-width: 600px;
+}
+
+.hero-image {
+    flex-shrink: 0;
+    position: relative;
+}
+
+/* Estilo da Foto */
+.hero-image img {
+    width: 280px;
+    height: 280px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 4px solid var(--accent);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.hero-image img:hover {
+    transform: scale(1.05);
+    box-shadow: 0 10px 40px rgba(5, 150, 105, 0.3);
+}
+
 .tag {
     background: #ECFDF5; color: var(--accent);
     padding: 6px 12px; border-radius: 20px;
     font-size: 0.8rem; font-weight: 600; text-transform: uppercase;
+    display: inline-block;
 }
-.hero h1 { font-size: 3rem; margin: 25px 0; letter-spacing: -1px; line-height: 1.1; }
+
+.hero h1 { font-size: 3rem; margin: 25px 0; letter-spacing: -1px; line-height: 1.1; color: var(--text-main); }
 .hero p { color: var(--text-sec); font-size: 1.2rem; max-width: 600px; margin-bottom: 40px; }
 
 .btn-primary {
     background: var(--text-main); color: #fff;
     padding: 12px 24px; border-radius: 6px; font-weight: 600;
+    border: 1px solid transparent; transition: all 0.2s;
 }
 .btn-primary:hover { background: #000; }
 .btn-text { margin-left: 20px; color: var(--text-main); font-weight: 600; }
+.btn-text:hover { color: var(--accent); }
 
-/* Sobre & Skills */
+/* --- SEÇÕES GERAIS --- */
 .section { padding: 80px 0; }
 .section-header { margin-bottom: 40px; }
-.section-header h2 { font-size: 2rem; }
+.section-header h2 { font-size: 2rem; color: var(--text-main); }
 
+/* Lista de Skills (Sobre) */
 .skills-list { margin-top: 20px; display: flex; gap: 10px; flex-wrap: wrap; }
 .skills-list span {
-    background: #fff; border: 1px solid var(--border);
+    background: var(--card-bg); border: 1px solid var(--border);
     padding: 6px 14px; border-radius: 20px;
     font-size: 0.9rem; font-weight: 500; color: var(--text-sec);
 }
 
-/* Projetos */
+/* --- FILTROS DE PROJETOS --- */
 .filters { margin-top: 20px; display: flex; gap: 10px; flex-wrap: wrap; }
 .filter-btn {
     border: none; background: transparent; color: var(--text-sec);
@@ -82,85 +142,174 @@ ul { list-style: none; }
 }
 .filter-btn.active { color: var(--accent); border-bottom: 2px solid var(--accent); }
 
+/* --- CARDS DE PROJETOS --- */
 .projects-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; }
 
 .project-card {
     background: var(--card-bg); border: 1px solid var(--border);
     border-radius: 12px; padding: 30px;
     display: flex; flex-direction: column;
-    transition: transform 0.2s, box-shadow 0.2s;
+    transition: transform 0.2s, box-shadow 0.2s, background-color 0.3s;
 }
 .project-card:hover { transform: translateY(-5px); box-shadow: 0 10px 30px rgba(0,0,0,0.05); border-color: var(--accent); }
 
-.card-top { display: flex; justify-content: space-between; margin-bottom: 20px; }
+.card-top { display: flex; justify-content: space-between; margin-bottom: 20px; align-items: flex-start; }
 .icon-bg { font-size: 1.5rem; color: var(--accent); }
-.cat-tag { font-size: 0.75rem; color: #9CA3AF; border: 1px solid var(--light-gray); padding: 4px 8px; border-radius: 4px; }
+.cat-tag { font-size: 0.75rem; color: #9CA3AF; border: 1px solid var(--border); padding: 4px 8px; border-radius: 4px; }
 
-.project-card h3 { font-size: 1.2rem; margin-bottom: 10px; }
+.project-card h3 { font-size: 1.2rem; margin-bottom: 10px; color: var(--text-main); }
 .project-card p { color: var(--text-sec); font-size: 0.95rem; margin-bottom: 20px; flex-grow: 1; }
 
-.tech-stack { display: flex; gap: 8px; margin-bottom: 25px; flex-wrap: wrap; }
-.tech-stack span { font-size: 0.75rem; background: var(--light-gray); padding: 4px 8px; border-radius: 4px; color: var(--text-sec); font-weight: 600; }
+/* --- MÉTRICAS (Stats Row) --- */
+.stats-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    margin: 20px 0 35px 0;
+    padding: 15px 0;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    gap: 5px;
+}
+
+.stat-item {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;       
+    justify-content: center;   
+    padding: 0 5px;
+}
+
+.stat-item:not(:last-child) { border-right: 1px solid var(--border); }
+
+.stat-value {
+    font-size: 1.2rem; 
+    font-weight: 800; 
+    color: var(--text-main); 
+    line-height: 1.2;
+    white-space: nowrap;
+}
+
+.stat-label {
+    font-size: 0.65rem;
+    color: var(--text-sec);
+    text-transform: uppercase; 
+    letter-spacing: 0.5px;
+    margin-top: 4px; 
+    text-align: center;
+    line-height: 1.3;
+    word-wrap: break-word;     
+    overflow-wrap: break-word; 
+    hyphens: auto;   
+}
+
+/* --- STACK TECNOLÓGICO --- */
+.tech-stack { display: flex; gap: 8px; margin-bottom: 25px; flex-wrap: wrap; margin-top: 10px; }
+.tech-stack span { 
+    font-size: 0.75rem; background: var(--light-gray); 
+    padding: 4px 8px; border-radius: 4px; 
+    color: var(--text-sec); font-weight: 600; 
+}
 
 .links a { color: var(--text-main); font-weight: 600; font-size: 0.9rem; }
 .links a:hover { color: var(--accent); }
 .confidential { color: #9CA3AF; font-size: 0.85rem; cursor: default; }
 
-/* Footer */
+/* --- FOOTER --- */
 footer { border-top: 1px solid var(--border); padding: 50px 0; margin-top: 50px; }
 .footer-flex { display: flex; justify-content: space-between; align-items: flex-end; }
 .email-link { color: var(--accent); font-weight: 600; }
 .socials a { font-size: 1.5rem; color: var(--text-sec); margin-left: 20px; transition: color 0.2s; }
 .socials a:hover { color: var(--accent); }
 
-/* Mobile */
-@media (max-width: 768px) {
+/* --- RESPONSIVIDADE --- */
+@media (max-width: 900px) {
+    /* Ajustes Gerais Mobile */
     .menu { display: none; }
     .nav-flex { justify-content: center; }
-    .hero h1 { font-size: 2.2rem; }
     .footer-flex { flex-direction: column; align-items: center; gap: 20px; }
     .socials a { margin: 0 10px; }
+
+    /* Ajustes do Hero Mobile */
+    .hero { padding: 120px 0 60px; }
+    
+    .hero-layout {
+        flex-direction: column-reverse; /* Inverte a ordem no celular */
+        text-align: center;
+        gap: 30px;
+    }
+
+    .hero-text { margin: 0 auto; }
+    
+    .hero h1 { font-size: 2.2rem; }
+
+    .hero-image img {
+        width: 200px;
+        height: 200px;
+    }
+
+    .actions {
+        justify-content: center;
+        display: flex;
+    }
 }
 
-/* --- DARK MODE --- */
+/* =========================================
+   DARK MODE (Tema Escuro)
+   ========================================= */
 body.dark-mode {
-    /* Redefinindo as cores para o tema escuro */
     --bg-color: #111827;       /* Fundo quase preto */
-    --card-bg: #1F2937;        /* Cinza escuro para cards */
-    --text-main: #939497;      /* Texto quase branco */
-    --text-sec: #939497;       /* Texto secundário cinza claro */
-    --border: #374151;         /* Bordas mais sutis */
-    --light-gray: #374151;     /* Fundo de tags */
-    --accent: #34D399;         /* Verde mais claro/neon para brilhar no escuro */
+    --card-bg: #1F2937;        /* Cinza escuro */
+    --text-main: #F9FAFB;      /* Texto Branco */
+    --text-sec: #D1D5DB;       /* Texto Cinza Claro */
+    --border: #374151;         /* Bordas Sutis */
+    --light-gray: #374151;     /* Fundo de elementos secundários */
+    --accent: #34D399;         /* Verde Neon para destaque */
 }
 
-/* Transição suave ao trocar de tema */
-body {
-    transition: background-color 0.3s, color 0.3s;
+body.dark-mode .navbar { background: rgba(17, 24, 39, 0.95); }
+
+/* Correção de Legibilidade das TAGS no Dark Mode (Texto Branco) */
+body.dark-mode .skills-list span,
+body.dark-mode .tech-stack span,
+body.dark-mode .cat-tag {
+    color: #FFFFFF !important;
+    border-color: #6B7280;
+    background-color: #374151;
 }
 
-.project-card, .navbar, .footer {
-    transition: background-color 0.3s, border-color 0.3s;
+/* Correção Tag Hero (Verde Neon) */
+body.dark-mode .tag {
+    background: rgba(5, 150, 105, 0.2);
+    color: #34D399;
+    border: 1px solid #059669;
 }
 
-/* Estilo do Botão de Tema */
-.theme-btn {
-    background: none;
-    border: none;
-    cursor: pointer;
-    color: var(--text-sec);
-    font-size: 1.2rem;
-    padding: 5px;
-    margin-left: 10px;
-    transition: transform 0.2s, color 0.2s;
+/* Correção Botão Principal (Alto Contraste) */
+body.dark-mode .btn-primary {
+    background-color: var(--accent);
+    color: #FFFFFF;
+    font-weight: 700;
+    border-color: var(--accent);
 }
-
-.theme-btn:hover {
+body.dark-mode .btn-primary:hover {
+    background-color: transparent;
     color: var(--accent);
-    transform: scale(1.1);
+    box-shadow: 0 0 15px rgba(52, 211, 153, 0.3);
 }
 
-/* Ajuste específico para imagens/ícones no modo escuro se necessário */
-body.dark-mode .navbar {
-    background: rgba(17, 24, 39, 0.95); /* Ajusta a transparência do menu no escuro */
+/* Correção Imagem Hero no Dark Mode */
+body.dark-mode .hero-image img {
+    box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+    border-color: var(--accent);
 }
+
+/* Correção Métricas no Dark Mode */
+body.dark-mode .stats-row, 
+body.dark-mode .stat-item:not(:last-child) {
+    border-color: #374151;
+}
+body.dark-mode .stat-value { color: var(--accent); }
