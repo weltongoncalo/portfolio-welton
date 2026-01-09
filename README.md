@@ -1,11 +1,10 @@
-# portfolio-welton
 # Portfólio Profissional - Welton Gonçalo
 
 ![STATUS](https://img.shields.io/badge/STATUS-EM%20DESENVOLVIMENTO-green?style=for-the-badge)
 ![License](https://img.shields.io/badge/license-MIT-blue?style=for-the-badge)
 
 <p align="center">
-  <img src="assets/img/perfil (Pequeno).png" alt="José Welton" width="150" style="border-radius: 50%;">
+  <img src="assets/img/perfil (Pequeno).png" alt="José Welton" width="150" style="border-radius: 50;">
 </p>
 
 <p align="center">
